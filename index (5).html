@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070912">
+<title>ØverLimit markt🛒</title>
+<style>
+:root{--bg:#070912;--panel:rgba(13,19,39,.88);--red:#ff304d;--yellow:#f3f000;--green:#39ff14;--blue:#168cff;--muted:#a8b3d1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 10%,#101c3b,#070912 55%);color:#f7f8ff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+#flowers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 75% 20%,rgba(20,90,190,.16),transparent 45%)}
+.flower{position:absolute;color:#5ca9ff;opacity:.45;text-shadow:0 0 12px #168cff,0 0 28px #168cff;animation:float linear infinite;filter:drop-shadow(0 0 10px #168cff)}
+@keyframes float{0%{transform:translateY(110vh) rotate(0deg) scale(.7)}100%{transform:translateY(-20vh) rotate(360deg) scale(1.25)}}
+header{position:sticky;top:0;z-index:5;background:rgba(5,8,18,.82);backdrop-filter:blur(16px);border-bottom:1px solid #26365b;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:clamp(19px,4vw,27px);font-weight:900;color:var(--yellow);text-shadow:0 0 8px #f3f000,0 0 20px #e2df00}.brand span{color:var(--red);text-shadow:0 0 8px var(--red),0 0 20px var(--red)}
+main{max-width:1050px;margin:25px auto;padding:0 14px 50px}.panel{background:var(--panel);border:1px solid #26375d;border-radius:18px;padding:18px;box-shadow:0 0 25px #061a3b80;backdrop-filter:blur(12px);margin-bottom:16px}
+h1,h2,h3{margin:0 0 12px}h1{font-size:28px}h2{font-size:21px}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #33456c;background:#0b1225;color:white;font:inherit;margin:6px 0 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:#168cff;box-shadow:0 0 10px #168cff55}textarea{min-height:85px;resize:vertical}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;color:#080b13;background:#e8edff;transition:.18s;display:inline-block}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:linear-gradient(100deg,#ff304d,#ff6b39);color:white}.yellow{background:var(--yellow)}.green{background:var(--green)}.blue{background:var(--blue);color:white}.ghost{background:#17213a;color:#e8efff;border:1px solid #33456c}.danger{background:#7c2032;color:white}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.tab{background:#10172b;border:1px solid currentColor;min-height:54px;font-size:clamp(12px,2.5vw,16px);text-shadow:0 0 8px currentColor;box-shadow:0 0 12px currentColor;color:white}.tab.red{color:#ff304d;background:#260b15}.tab.yellowtab{color:#f3f000;background:#252407}.tab.greenTab{color:#39ff14;background:#09230b}.tab.blueTab{color:#168cff;background:#081b35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.product,.person{background:#0b1224;border:1px solid #2b3c61;border-radius:15px;overflow:hidden}.product img{width:100%;height:175px;object-fit:cover;background:#101a32}.product .body{padding:13px}.price{color:var(--yellow);font-weight:900;font-size:18px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.section{display:none}.section.active{display:block}.hidden{display:none!important}
+.auth{max-width:460px;margin:7vh auto;text-align:center}.auth .panel{text-align:left}.authTitle{text-align:center;color:#d6eaff;text-shadow:0 0 12px #168cff}.success{color:var(--green);font-weight:bold}.error{color:#ff6477;font-size:13px;min-height:18px}
+.person{padding:15px;border-color:#ff62d5}.person.man{border-color:#ff304d}.person a{color:#8fcaff}.notice{border:1px solid #168cff;background:#0b1b35;padding:13px;border-radius:12px;margin:10px 0}.comment{border-top:1px solid #253453;padding:9px 0;font-size:14px}.comment strong{color:#8fcaff}.soldTag{color:#39ff14;font-weight:bold}.adminBox{border-color:#168cff}.small{font-size:12px}.right{margin-left:auto}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:11px}.panel{padding:14px}.auth{margin-top:4vh}}
+</style>
+</head>
+<body>
+<div id="flowers"></div>
+<header><div class="brand">ØverLimit <span>markt🛒</span></div><button id="logoutBtn" class="ghost hidden">Log out</button></header>
+<main>
+<section id="authScreen" class="auth">
+  <h1 class="authTitle">Welcome to ØverLimit</h1>
+  <p class="muted" style="text-align:center">A neon marketplace with a little blue-flower magic ✿</p>
+  <div class="panel">
+    <div class="row"><button id="showLogin" class="blue">LOGIN</button><button id="showSignup" class="ghost">CREATE ACCOUNT</button></div>
+    <form id="loginForm">
+      <h2>Welcome back</h2><label>Username</label><input id="loginUser" maxlength="10" autocomplete="username" required>
+      <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" required>
+      <button class="blue" type="submit">LOGIN</button><div id="loginError" class="error"></div>
+    </form>
+    <form id="signupForm" class="hidden">
+      <h2>Create your account</h2><label>Username (6–10 characters)</label><input id="newUser" minlength="6" maxlength="10" autocomplete="username" required>
+      <label>Strong password</label><input id="newPass" type="password" autocomplete="new-password" required>
+      <p class="hint">At least 8 characters, with uppercase and lowercase letters, a number, and a special character.</p>
+      <button class="green" type="submit">CREATE ACCOUNT</button><div id="signupError" class="error"></div>
+    </form>
+    <p class="hint">Demo version: accounts are saved only in this browser on this device.</p>
+  </div>
+</section>
+<section id="appScreen" class="hidden">
+  <div class="row"><div><h1>Welcome, <span id="welcomeName" style="color:#8fcaff"></span> ✨</h1><p class="muted">Explore the ØverLimit marketplace.</p></div></div>
+  <nav class="tabs">
+    <button class="tab red" data-tab="market">Market 🛒</button>
+    <button class="tab yellowtab" data-tab="selling">Selling 💸</button>
+    <button class="tab greenTab" data-tab="middlemen">Middlemen 🤝</button>
+    <button class="tab blueTab" data-tab="admin">Administrator Lab 💻</button>
+  </nav>
+  <section id="market" class="section active">
+    <div id="announcements"></div>
+    <div class="panel"><h2>Market 🛒</h2><p class="muted">Browse products posted by sellers.</p><div id="marketProducts" class="grid"></div></div>
+  </section>
+  <section id="selling" class="section">
+    <div class="panel"><h2>Create a listing 💸</h2>
+      <form id="productForm"><label>Product name</label><input id="productName" maxlength="70" required>
+      <label>Description</label><textarea id="productDesc" maxlength="1000" required></textarea>
+      <label>Product image</label><input id="productImage" type="file" accept="image/*" required>
+      <div class="row"><div><label>Price</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div><label>Currency</label><select id="productCurrency"><option value="₱">PHP (₱)</option><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="¥">JPY (¥)</option><option value="A$">AUD (A$)</option><option value="C$">CAD (C$)</option></select></div></div>
+      <button class="yellow" type="submit">POST PRODUCT</button><div id="productError" class="error"></div></form>
+    </div>
+    <div class="panel"><h2>My listings</h2><div id="myProducts" class="grid"></div></div>
+  </section>
+  <section id="middlemen" class="section">
+    <div class="panel"><h2>Middlemen 🤝</h2><p class="muted">Please verify details and agree on terms before any transaction.</p><div class="grid">
+      <div class="person"><h3>Alliah Tecson</h3><p style="color:#ff62d5;font-weight:bold">MIDDLE WOMAN · NEON PINK</p><a href="https://www.facebook.com/allitecson" target="_blank" rel="noopener">Facebook profile</a></div>
+      <div class="person"><h3>Tricia Dayrit</h3><p style="color:#ff62d5;font-weight:bold">MIDDLE WOMAN · NEON PINK</p><a href="https://www.facebook.com/real3cia" target="_blank" rel="noopener">Facebook profile</a></div>
+      <div class="person man"><h3>Joshua Sarmiento</h3><p style="color:#ff304d;font-weight:bold">MIDDLE MAN · NEON RED</p><a href="https://www.facebook.com/oshyvoker123" target="_blank" rel="noopener">Facebook profile</a></div>
+    </div></div>
+  </section>
+  <section id="admin" class="section">
+    <div class="panel adminBox"><h2 style="color:#168cff">Administrator Lab 💻</h2><div id="adminGate"><p class="muted">Enter administrator access code.</p><input id="adminCode" type="password" placeholder="Access code"><button class="blue" id="verifyAdmin">VERIFY ACCESS</button><div id="adminError" class="error"></div></div>
+      <div id="adminContent" class="hidden">
+        <p class="success">ACCESS GRANTED</p>
+        <div class="grid">
+          <div class="panel"><h3>Registered users</h3><div id="adminUsers"></div></div>
+          <div class="panel"><h3>Sales / sold listings</h3><div id="adminSales"></div></div>
+        </div>
+        <div class="panel"><h3>Publish announcement</h3><form id="announcementForm"><input id="announcementTitle" placeholder="Announcement title" maxlength="80" required><textarea id="announcementText" placeholder="Write your announcement..." maxlength="1000" required></textarea><button class="blue">PUBLISH ANNOUNCEMENT</button></form></div>
+        <div class="panel"><h3>Manage announcements</h3><div id="adminAnnouncements"></div></div>
+        <div class="panel"><h3>All listings</h3><div id="adminListings"></div></div>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DB='overlimit_demo_v1';
+const ADMIN_CODE='VeinzSpck68Ow'; // Demo-only: visible in page source. Not secure for a public website.
+let state=load(), currentUser=null, adminUnlocked=false;
+function load(){try{return JSON.parse(localStorage.getItem(DB))||{users:[],products:[],announcements:[],logs:[]}}catch(e){return{users:[],products:[],announcements:[],logs:[]}}}
+function save(){localStorage.setItem(DB,JSON.stringify(state))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function sound(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(660,c.currentTime);o.frequency.setValueAtTime(880,c.currentTime+.12);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.38);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.4);o.onended=()=>c.close()}catch(e){}}
+function addLog(user,action){state.logs.unshift({user,action,at:new Date().toLocaleString()});state.logs=state.logs.slice(0,200);save()}
+function enter(user){currentUser=user;adminUnlocked=false;$('authScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('welcomeName').textContent=user;$('adminGate').classList.remove('hidden');$('adminContent').classList.add('hidden');$('adminCode').value='';showTab('market');render();addLog(user,'Login')}
+function logout(){if(currentUser)addLog(currentUser,'Logout');currentUser=null;adminUnlocked=false;$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden');$('logoutBtn').classList.add('hidden')}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('logoutBtn').onclick=logout;
+$('showLogin').onclick=()=>{$('loginForm').classList.remove('hidden');$('signupForm').classList.add('hidden')};
+$('showSignup').onclick=()=>{$('signupForm').classList.remove('hidden');$('loginForm').classList.add('hidden')};
+$('signupForm').onsubmit=async e=>{e.preventDefault();const u=$('newUser').value.trim(),p=$('newPass').value;const err=$('signupError');err.textContent='';
+if(!/^[a-zA-Z0-9_]{6,10}$/.test(u)){err.textContent='Username must be 6–10 letters, numbers, or underscores.';return}
+if(p.length<8||!/[A-Z]/.test(p)||!/[a-z]/.test(p)||!/[0-9]/.test(p)||!/[!@#$%^&*(),.?":{}|<>_\-+=]/.test(p)){err.textContent='Use 8+ characters with uppercase, lowercase, number, and special character.';return}
+if(state.users.some(x=>x.username.toLowerCase()===u.toLowerCase())){err.textContent='That username is already taken.';return}
+state.users.push({username:u,passwordHash:await hash(p),created:new Date().toLocaleString()});save();sound();$('signupForm').reset();enter(u);};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const u=$('loginUser').value.trim(),p=$('loginPass').value,usr=state.users.find(x=>x.username.toLowerCase()===u.toLowerCase());if(!usr||usr.passwordHash!==await hash(p)){$('loginError').textContent='Incorrect username or password.';return}$('loginError').textContent='';$('loginForm').reset();enter(usr.username)};
+$('productForm').onsubmit=e=>{e.preventDefault();const file=$('productImage').files[0],err=$('productError');err.textContent='';if(!file)return;if(file.size>1200000){err.textContent='Please choose an image under 1.2 MB for this browser demo.';return}const reader=new FileReader();reader.onload=()=>{state.products.unshift({id:Date.now().toString(),seller:currentUser,name:$('productName').value.trim(),description:$('productDesc').value.trim(),image:reader.result,price:$('productPrice').value,currency:$('productCurrency').value,status:'available',created:new Date().toLocaleString(),comments:[]});save();$('productForm').reset();render();alert('Product posted!');};reader.readAsDataURL(file)};
+function productCard(p,owner=false){const comments=(p.comments||[]).map(c=>`<div class="comment"><strong>${esc(c.user)}</strong><br>${esc(c.text)}</div>`).join('');return `<article class="product"><img src="${p.image}" alt="Product image"><div class="body"><h3>${esc(p.name)}</h3><div class="price">${esc(p.currency)}${esc(p.price)}</div><p class="muted">${esc(p.description)}</p><p class="small muted">Seller: ${esc(p.seller)} ${p.status==='sold'?'· <span class="soldTag">SOLD</span>':''}</p>
+${p.status==='available'?`<div class="commentList">${comments||'<p class="muted small">No comments yet.</p>'}</div><form onsubmit="postComment(event,'${p.id}')"><input name="comment" maxlength="300" placeholder="Write a comment..." required><button class="ghost">POST COMMENT</button></form>`:''}
+${owner&&p.status==='available'?`<button class="primary" onclick="markSold('${p.id}')">MARK AS SOLD</button>`:''}
+${owner&&p.status==='sold'?'<p class="soldTag">Only you can see this sold listing.</p>':''}
+</div></article>`}
+function render(){if(!currentUser)return;
+$('marketProducts').innerHTML=state.products.filter(p=>p.status==='available').map(p=>productCard(p,false)).join('')||'<p class="muted">No products yet. Be the first to list something!</p>';
+$('myProducts').innerHTML=state.products.filter(p=>p.seller===currentUser).map(p=>productCard(p,true)).join('')||'<p class="muted">You have not posted any products yet.</p>';
+$('announcements').innerHTML=state.announcements.map(a=>`<div class="notice"><strong style="color:#80c4ff">${esc(a.title)}</strong><p>${esc(a.text)}</p><span class="muted small">${esc(a.date)}</span></div>`).join('');
+if(adminUnlocked)renderAdmin();}
+window.postComment=(e,id)=>{e.preventDefault();const p=state.products.find(x=>x.id===id&&x.status==='available');if(!p)return;const text=e.target.comment.value.trim();if(!text)return;p.comments=p.comments||[];p.comments.push({user:currentUser,text,at:new Date().toLocaleString()});save();render()};
+window.markSold=id=>{const p=state.products.find(x=>x.id===id&&x.seller===currentUser&&x.status==='available');if(!p)return;if(!confirm('Mark this product as SOLD? It will disappear from the public Market.'))return;p.status='sold';p.soldAt=new Date().toLocaleString();save();render()};
+$('verifyAdmin').onclick=()=>{if($('adminCode').value===ADMIN_CODE){adminUnlocked=true;$('adminGate').classList.add('hidden');$('adminContent').classList.remove('hidden');renderAdmin()}else{$('adminError').textContent='Access Denied.'}};
+function renderAdmin(){if(!adminUnlocked)return;$('adminUsers').innerHTML=state.users.map(u=>`<p class="small">${esc(u.username)} <span class="muted">· joined ${esc(u.created)}</span></p>`).join('')||'No users';
+$('adminSales').innerHTML=state.products.filter(p=>p.status==='sold').map(p=>`<p class="small">${esc(p.name)} — ${esc(p.seller)} — ${esc(p.currency)}${esc(p.price)}</p>`).join('')||'<p class="muted small">No sold listings yet.</p>';
+$('adminListings').innerHTML=state.products.map(p=>`<p class="small">${esc(p.name)} · ${esc(p.seller)} · ${esc(p.status)}</p>`).join('')||'No listings';
+/* Added: administrator can delete an announcement from the admin panel. */
+$('adminAnnouncements').innerHTML=state.announcements.map((a,i)=>`<div class="notice"><strong style="color:#80c4ff">${esc(a.title)}</strong><p>${esc(a.text)}</p><span class="muted small">${esc(a.date)}</span><br><button class="danger" style="margin-top:10px" onclick="deleteAnnouncement(${i})">DELETE ANNOUNCEMENT</button></div>`).join('')||'<p class="muted small">No announcements to delete.</p>';
+}
+window.deleteAnnouncement=index=>{if(!adminUnlocked)return;const a=state.announcements[index];if(!a)return;if(!confirm('Delete this announcement? It will disappear from the Market.'))return;state.announcements.splice(index,1);save();render();};
+$('announcementForm').onsubmit=e=>{e.preventDefault();if(!adminUnlocked)return;state.announcements.unshift({title:$('announcementTitle').value.trim(),text:$('announcementText').value.trim(),date:new Date().toLocaleString()});save();$('announcementForm').reset();render();alert('Announcement published!')};
+function flowers(){const host=$('flowers');for(let i=0;i<18;i++){const f=document.createElement('div');f.className='flower';f.textContent=['✿','❀','✾','✽'][i%4];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(18+Math.random()*35)+'px';f.style.animationDuration=(16+Math.random()*22)+'s';f.style.animationDelay=(-Math.random()*25)+'s';host.appendChild(f)}}
+flowers();
+</script>
+</body>
+</html>
